@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="650" prefWidth="850" style="-fx-background-color: linear-gradient(to bottom, #2C3E50, #D4AF37);" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.rs.HelloController">
+
+    <!-- Top Section with Logo, Title and Time -->
+    <top>
+        <VBox spacing="5" style="-fx-background-color: rgba(44, 62, 80, 0.95); -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label style="-fx-font-size: 50px;" text="🐔">
+                    <font>
+                        <Font size="50" />
+                    </font>
+                </Label>
+                <VBox spacing="2">
+                    <Label style="-fx-font-size: 28px; -fx-font-weight: bold;" text="Misska" textFill="WHITE">
+                        <font>
+                            <Font name="System Bold" size="28" />
+                        </font>
+                    </Label>
+                    <Label style="-fx-font-size: 12px;" text="FINE DINING &amp; RESTAURANT" textFill="#D4AF37" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <VBox alignment="CENTER_RIGHT" spacing="2">
+                    <Label fx:id="timeLabel" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="00:00:00" textFill="#D4AF37" />
+                    <Label fx:id="itemCountLabel" style="-fx-font-size: 12px;" text="✨ 0 items" textFill="WHITE" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center Content -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+            <HBox spacing="20" style="-fx-padding: 20;">
+                <!-- Left Side - Menu Items -->
+                <VBox spacing="20" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);" HBox.hgrow="ALWAYS" prefWidth="500">
+
+                    <!-- DINNER Section -->
+                    <VBox spacing="10">
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #E67E22;" text="🍖 DINNER SELECTION" />
+                        <Separator style="-fx-background-color: #E67E22;" />
+                        <CheckBox fx:id="riceBeef" style="-fx-font-size: 14px; -fx-padding: 5;" text="Rice &amp; Beef - M 15.00" />
+                        <CheckBox fx:id="riceChicken" style="-fx-font-size: 14px; -fx-padding: 5;" text="Rice &amp; Chicken - M 12.00" />
+                        <CheckBox fx:id="marcaronBeef" style="-fx-font-size: 14px; -fx-padding: 5;" text="Macaron &amp; Beef - M 18.00" />
+                    </VBox>
+
+                    <!-- EXTRA BITES Section (NEW CATEGORY) -->
+                    <VBox spacing="10">
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #E67E22;" text="🍟 EXTRA BITES" />
+                        <Separator style="-fx-background-color: #E67E22;" />
+                        <CheckBox fx:id="fries" style="-fx-font-size: 14px; -fx-padding: 5;" text="French Fries - M 8.00" />
+                        <CheckBox fx:id="onionRings" style="-fx-font-size: 14px; -fx-padding: 5;" text="Onion Rings - M 7.00" />
+                        <CheckBox fx:id="chickenWings" style="-fx-font-size: 14px; -fx-padding: 5;" text="Chicken Wings (6 pcs) - M 15.00" />
+                        <CheckBox fx:id="garlicBread" style="-fx-font-size: 14px; -fx-padding: 5;" text="Garlic Bread - M 5.00" />
+                        <CheckBox fx:id="mozzarellaSticks" style="-fx-font-size: 14px; -fx-padding: 5;" text="Mozzarella Sticks - M 9.00" />
+                    </VBox>
+
+                    <!-- DESSERT Section -->
+                    <VBox spacing="10">
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #9B59B6;" text="🍰 DESSERT SELECTION" />
+                        <Separator style="-fx-background-color: #9B59B6;" />
+                        <RadioButton fx:id="custardJelly" style="-fx-font-size: 14px; -fx-padding: 5;" text="Custard &amp; Jelly - M 5.00" />
+                        <RadioButton fx:id="cakeSlice" style="-fx-font-size: 14px; -fx-padding: 5;" text="Chocolate Cake Slice - M 6.00" />
+                        <RadioButton fx:id="cupcakes" style="-fx-font-size: 14px; -fx-padding: 5;" text="Cupcakes - M 4.00" />
+                    </VBox>
+
+                    <!-- DRINKS Section -->
+                    <VBox spacing="10">
+                        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #3498DB;" text="🥤 BEVERAGES" />
+                        <Separator style="-fx-background-color: #3498DB;" />
+                        <ComboBox fx:id="drinks" prefWidth="250" style="-fx-font-size: 14px;" />
+                    </VBox>
+                </VBox>
+
+                <!-- Right Side - Payment Section Only (No Receipt Area) -->
+                <VBox prefWidth="300" spacing="20" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);">
+
+                    <!-- Payment Section -->
+                    <VBox spacing="15">
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" text="💳 PAYMENT" alignment="CENTER" maxWidth="Infinity" />
+                        <Separator style="-fx-background-color: #D4AF37;" />
+
+                        <GridPane hgap="10" vgap="10">
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="TOTAL:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="totalAmountField" editable="false" style="-fx-background-color: #F8F9FA; -fx-font-weight: bold; -fx-text-fill: #D4AF37; -fx-font-size: 14px;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="CASH:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="cashPaidField" promptText="Enter amount" style="-fx-background-color: white; -fx-font-size: 14px;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="CHANGE:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="changeField" editable="false" style="-fx-background-color: #F8F9FA; -fx-font-weight: bold; -fx-font-size: 14px;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            <columnConstraints>
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <!-- Buttons -->
+                        <HBox alignment="CENTER" spacing="10">
+                            <Button maxWidth="Infinity" onAction="#calculateTotal" style="-fx-background-color: #3498DB; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 20; -fx-cursor: hand;" text="💰 CALC TOTAL" HBox.hgrow="ALWAYS" />
+                            <Button maxWidth="Infinity" onAction="#calculateChange" style="-fx-background-color: #28A745; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 20; -fx-cursor: hand;" text="💵 CHANGE" HBox.hgrow="ALWAYS" />
+                        </HBox>
+
+                        <HBox alignment="CENTER" spacing="10">
+                            <Button maxWidth="Infinity" onAction="#saveTransaction" style="-fx-background-color: #D4AF37; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 20; -fx-cursor: hand;" text="💾 SAVE" HBox.hgrow="ALWAYS" />
+                            <Button maxWidth="Infinity" onAction="#resetFields" style="-fx-background-color: #FD7E14; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 20; -fx-cursor: hand;" text="🔄 RESET" HBox.hgrow="ALWAYS" />
+                            <Button maxWidth="Infinity" onAction="#exitApplication" style="-fx-background-color: #DC3545; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 15; -fx-background-radius: 20; -fx-cursor: hand;" text="🚪 EXIT" HBox.hgrow="ALWAYS" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #2C3E50; -fx-padding: 8;">
+            <Label style="-fx-font-size: 11px;" text="© 2026 Misskay's foodies - Fine Dining Experience" textFill="#D4AF37" />
+        </HBox>
+    </bottom>
+
+</BorderPane>
